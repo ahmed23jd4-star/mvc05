@@ -6,7 +6,6 @@ namespace WebApplication2.context
 {
     public class gymdbcontext: DbContext
     {
-        // The options (provider + connection string) now come from outside, via DI.
         public gymdbcontext(DbContextOptions<gymdbcontext> options) : base(options)
         {
         }

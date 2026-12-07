@@ -1,4 +1,4 @@
-@model plan
+@model UpdatePlanViewModel
 @{
     ViewData["Title"] = "Edit Plan";
 }
@@ -14,34 +14,33 @@
 
     <div class="card-r form-card">
         <form asp-controller="plan" asp-action="Edit" method="post">
-            <input type="hidden" asp-for="id" />
-
+            <div asp-validation-summary="ModelOnly" class="form-alert"></div>
             <div class="form-section">
                 <h2 class="form-section-title">Plan details</h2>
                 <p class="form-section-hint">The name is for display only and can't be changed.</p>
 
                 <div class="form-grid">
                     <div class="field full">
-                        <label asp-for="name">Name</label>
-                        <input asp-for="name" class="input-r" readonly />
+                        <label asp-for="Name"></label>
+                        <input asp-for="Name" class="input-r" readonly />
                     </div>
 
                     <div class="field">
-                        <label asp-for="price">Price (EGP)</label>
-                        <input asp-for="price" class="input-r" />
-                        <span asp-validation-for="price" class="field-validation-error"></span>
+                        <label asp-for="Price"></label>
+                        <input asp-for="Price" class="input-r" />
+                        <span asp-validation-for="Price" class="field-validation-error"></span>
                     </div>
 
                     <div class="field">
-                        <label asp-for="durationdays">Duration (days)</label>
-                        <input asp-for="durationdays" class="input-r" />
-                        <span asp-validation-for="durationdays" class="field-validation-error"></span>
+                        <label asp-for="DurationDays"></label>
+                        <input asp-for="DurationDays" class="input-r" />
+                        <span asp-validation-for="DurationDays" class="field-validation-error"></span>
                     </div>
 
                     <div class="field full">
-                        <label asp-for="describtion">Description</label>
-                        <textarea asp-for="describtion" class="input-r"></textarea>
-                        <span asp-validation-for="describtion" class="field-validation-error"></span>
+                        <label asp-for="Description"></label>
+                        <textarea asp-for="Description" class="input-r"></textarea>
+                        <span asp-validation-for="Description" class="field-validation-error"></span>
                     </div>
                 </div>
             </div>

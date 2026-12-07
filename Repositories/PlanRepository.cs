@@ -8,7 +8,6 @@ namespace WebApplication2.Repositories
     {
         private readonly gymdbcontext _dbcontext;
 
-        // The DI container creates the DbContext and injects it here.
         public PlanRepository(gymdbcontext dbcontext)
         {
             _dbcontext = dbcontext;
@@ -23,9 +22,20 @@ namespace WebApplication2.Repositories
 
         public async Task<plan?> GetPlanByIdAsync(int id, CancellationToken cancellationToken = default)
         {
-            // FindAsync looks in the change tracker (memory) first, then the database.
-            // First argument is the params array of primary key values.
             return await _dbcontext.plans.FindAsync(new object[] { id }, cancellationToken);
+        }
+
+        public async Task<int> UpdateAsync(CancellationToken ct = default)
+        {
+            try
+            {
+                return await _dbcontext.SaveChangesAsync(ct);
+            }
+            catch (DbUpdateException ex)
+            {
+                Console.WriteLine(ex);
+                return 0;
+            }
         }
     }
 }
